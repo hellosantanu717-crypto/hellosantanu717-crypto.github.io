@@ -2,20 +2,33 @@
 <html><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Hello Santanu Sports</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;1,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#101013;color:#fff;font-family:sans-serif;padding:32px 16px;text-align:center}
-main{max-width:600px;margin:auto}
-img{width:120px;border-radius:50%}
-h1{font-size:42px;font-style:italic;text-transform:uppercase}
+body{margin:0;background:#101013;color:#f4f4f5;font:16px/1.6 Inter,sans-serif}
+main{max-width:600px;margin:auto;padding:32px 16px}
+img{width:120px;height:120px;border-radius:50%;object-fit:cover}
+h1{font:italic 800 56px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:16px 0}
 span{color:#d9141e}
-a{display:block;color:#fff;text-decoration:none;font-weight:bold;padding:14px;border-radius:8px;margin:12px 0}
+p{color:#a7a7b0}
+a{display:table;color:#fff;text-decoration:none;font-weight:600;padding:12px 24px;border-radius:6px;margin:12px 0}
+.s{border-top:3px solid #d9141e;border-bottom:3px solid #d9141e;padding:12px 0;margin-top:32px;font:700 34px 'Barlow Condensed',sans-serif}
+.s small{display:block;font:14px Inter,sans-serif;color:#a7a7b0}
 </style></head>
 <body><main>
-<img src="logo.jpg" alt="" onerror="this.remove()">
+<img id="logo" alt="HSS logo" hidden>
 <h1>Hello Santanu <span>Sports</span></h1>
 <p>Cricket and sports videos: big moments, great catches and match talk.</p>
 <a style="background:#d9141e" href="https://www.youtube.com/@HSS-Hellosantanusports">Watch on YouTube</a>
 <a style="background:#1464d8" href="https://www.facebook.com/share/1CbpPG9YLQ/">Follow on Facebook</a>
 <a style="background:#b8246f" href="https://www.instagram.com/hellosantanusports/">Follow on Instagram</a>
-<h2>4,100+ YouTube subscribers</h2>
-</main></body></html>
+<div class="s">4,100+<small>subscribers on YouTube</small></div>
+</main>
+<script>
+fetch('https://api.github.com/repos/hellosantanu717-crypto/hellosantanu717-crypto.github.io/contents')
+.then(r=>r.json()).then(list=>{
+const f=list.find(x=>/\.(png|jpe?g|webp)$/i.test(x.name));
+const img=document.getElementById('logo');
+if(f){img.src=f.name;img.hidden=false}
+})
+</script>
+</body></html>
